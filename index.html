@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mashiro games — 作品置き場</title>
+<meta name="description" content="AIの支援を使ってゲームや学習アプリを作っている個人制作者 mashiro の作品置き場。『Smoke & Steam: 世界の工場』ほか。">
+<meta property="og:title" content="mashiro games — 作品置き場">
+<meta property="og:description" content="AIの支援を使ってゲームや学習アプリを作っている個人制作者 mashiro の作品置き場。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/hero.jpg">
+<style>
+  :root{
+    --bg:#12101a; --bg2:#1a1726; --card:#1e1a2e; --line:#35304d;
+    --text:#f0ead9; --muted:#b6b0c4; --accent:#c9a24b; --accent2:#e6c87a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--text);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.8; -webkit-text-size-adjust:100%;}
+  a{color:var(--accent2); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  img{max-width:100%; display:block;}
+
+  header{position:sticky; top:0; z-index:10; background:rgba(18,16,26,.92);
+    border-bottom:1px solid var(--line); backdrop-filter:blur(6px);}
+  .nav{max-width:1080px; margin:0 auto; padding:14px 20px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;}
+  .brand{font-size:20px; font-weight:700; letter-spacing:.06em; color:var(--text);}
+  .brand span{color:var(--accent);}
+  .nav nav{display:flex; gap:20px; flex-wrap:wrap; font-size:14px;}
+  .nav nav a{color:var(--muted);}
+  .nav nav a:hover{color:var(--text); text-decoration:none;}
+
+  .hero{max-width:1080px; margin:0 auto; padding:56px 20px 40px; text-align:center;}
+  .hero .kicker{color:var(--accent); letter-spacing:.35em; font-size:12px; margin-bottom:14px;}
+  .hero h1{font-size:clamp(28px,6vw,48px); line-height:1.35; font-weight:700;}
+  .hero p{color:var(--muted); margin:18px auto 0; max-width:640px;}
+  .hero img{margin:36px auto 0; border-radius:12px; border:1px solid var(--line);}
+
+  section{max-width:1080px; margin:0 auto; padding:44px 20px;}
+  .sec-head{margin-bottom:28px;}
+  .sec-head .no{color:var(--accent); font-size:12px; letter-spacing:.3em;}
+  .sec-head h2{font-size:clamp(22px,4vw,30px); margin-top:6px;}
+  .sec-head p{color:var(--muted); font-size:14px; margin-top:6px;}
+
+  .works{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:24px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+    overflow:hidden; display:flex; flex-direction:column;}
+  .card .thumb{aspect-ratio:63/50; background:var(--bg2); overflow:hidden;}
+  .card .thumb img{width:100%; height:100%; object-fit:cover;}
+  .card .thumb.empty{display:flex; align-items:center; justify-content:center;
+    color:var(--accent); font-size:15px; letter-spacing:.2em; padding:20px; text-align:center;}
+  .card .body{padding:20px; display:flex; flex-direction:column; gap:10px; flex:1;}
+  .meta{display:flex; gap:8px; flex-wrap:wrap; font-size:12px;}
+  .tag{border:1px solid var(--line); border-radius:999px; padding:2px 10px; color:var(--muted);}
+  .tag.status{color:var(--accent2); border-color:var(--accent);}
+  .card h3{font-size:19px; line-height:1.5;}
+  .card .desc{color:var(--muted); font-size:14px; flex:1;}
+  .btn{display:inline-block; margin-top:6px; padding:10px 18px; border-radius:8px;
+    background:var(--accent); color:#1a1503; font-weight:700; font-size:14px; text-align:center;}
+  .btn:hover{background:var(--accent2); text-decoration:none;}
+  .loading{color:var(--muted); padding:24px 0;}
+  .error{color:#e8a0a0; padding:24px 0; font-size:14px;}
+
+  .about{background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .about p{color:var(--muted); max-width:760px; margin-bottom:14px;}
+  .links{display:flex; gap:14px; flex-wrap:wrap; margin-top:22px;}
+  .links a{border:1px solid var(--line); border-radius:8px; padding:10px 18px;
+    color:var(--text); font-size:14px; background:var(--card);}
+  .links a:hover{border-color:var(--accent); text-decoration:none;}
+
+  footer{max-width:1080px; margin:0 auto; padding:36px 20px 48px;
+    color:var(--muted); font-size:13px; display:flex; justify-content:space-between;
+    gap:16px; flex-wrap:wrap; border-top:1px solid var(--line);}
+  @media (max-width:640px){
+    .hero{padding:40px 16px 28px;}
+    section{padding:32px 16px;}
+    .works{grid-template-columns:1fr;}
+    .nav{padding:12px 16px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">mashiro <span>games</span></div>
+    <nav>
+      <a href="#works">作品</a>
+      <a href="#about">プロフィール</a>
+      <a href="https://mashiro-games.itch.io/" target="_blank" rel="noopener">itch.io</a>
+      <a href="https://note.com/light_slug9485" target="_blank" rel="noopener">note</a>
+      <a href="https://x.com/mg_games_1228" target="_blank" rel="noopener">X</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="kicker">PERSONAL CREATIVE PORTFOLIO</div>
+  <h1>想像したものを、形にする。</h1>
+  <p>AIの支援を使って、ゲームや学習アプリを作っている個人制作者 mashiro の作品置き場です。作って終わりではなく、触って体験してもらえる形で公開していきます。</p>
+  <img src="assets/hero.jpg" alt="Smoke &amp; Steam: 世界の工場 キービジュアル" width="1280" height="670">
+</div>
+
+<section id="works">
+  <div class="sec-head">
+    <div class="no">01 / WORKS</div>
+    <h2>作品</h2>
+    <p>公開中のゲーム・アプリです。</p>
+  </div>
+  <div class="works" id="works-list">
+    <p class="loading">読み込み中…</p>
+  </div>
+</section>
+
+<div class="about" id="about">
+  <section>
+    <div class="sec-head">
+      <div class="no">02 / ABOUT</div>
+      <h2>プロフィール</h2>
+    </div>
+    <p>mashiro。AIの支援（画像・音声・文章・コードの制作補助）を利用して、ゲームや学習アプリを作っている個人制作者です。</p>
+    <p>産業革命の町を三代にわたって継ぐ都市経営シミュレーション『Smoke &amp; Steam: 世界の工場』を itch.io で無料公開中。note「mashiro：AIまなびラボ」では、敬語・世界史・古文などをテーマにした学習アプリを公開しています。</p>
+    <p>感想やバグ報告は、各作品ページのコメント欄で受け付けています。</p>
+    <div class="links">
+      <a href="https://mashiro-games.itch.io/" target="_blank" rel="noopener">itch.io（mashiro-games）</a>
+      <a href="https://note.com/light_slug9485" target="_blank" rel="noopener">note（AIまなびラボ）</a>
+      <a href="https://x.com/mg_games_1228" target="_blank" rel="noopener">X（@mg_games_1228）</a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div>© mashiro games</div>
+  <div>本サイトの作品は、制作にAIの支援を利用しています。</div>
+</footer>
+
+<script>
+(function(){
+  var list = document.getElementById('works-list');
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  fetch('works.json')
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(data){
+      var works = (data && data.works) || [];
+      if(!works.length){
+        list.innerHTML = '<p class="loading">作品はまだ登録されていません。</p>';
+        return;
+      }
+      list.innerHTML = works.map(function(w){
+        var thumb = w.image
+          ? '<div class="thumb"><img src="' + esc(w.image) + '" alt="' + esc(w.imageAlt || w.title) + '" loading="lazy"></div>'
+          : '<div class="thumb empty">' + esc(w.category || 'WORKS') + '</div>';
+        var tags = '';
+        if(w.category) tags += '<span class="tag">' + esc(w.category) + '</span>';
+        if(w.status)   tags += '<span class="tag status">' + esc(w.status) + '</span>';
+        if(w.date)     tags += '<span class="tag">' + esc(w.date) + '</span>';
+        var btn = w.link
+          ? '<a class="btn" href="' + esc(w.link) + '" target="_blank" rel="noopener">' + esc(w.linkLabel || '見る') + '</a>'
+          : '';
+        return '<article class="card">' + thumb +
+          '<div class="body"><div class="meta">' + tags + '</div>' +
+          '<h3>' + esc(w.title) + '</h3>' +
+          '<p class="desc">' + esc(w.description) + '</p>' + btn +
+          '</div></article>';
+      }).join('');
+    })
+    .catch(function(){
+      list.innerHTML = '<p class="error">作品データ（works.json）を読み込めませんでした。' +
+        'パソコン上のファイルを直接開いた場合は表示されません。GitHub Pages等にアップロードした状態で開いてください。</p>';
+    });
+})();
+</script>
+</body>
+</html>
